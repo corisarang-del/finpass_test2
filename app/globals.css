@@ -66,3 +66,29 @@ select:focus-visible {
   border: 1px solid #e6ebf3;
   border-radius: 1rem;
 }
+
+@keyframes fp-scan {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes fp-progress {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+.fp-intro-scan {
+  animation: fp-scan 1.4s linear infinite;
+}
+
+.fp-intro-progress {
+  animation: fp-progress 1.4s ease-out forwards;
+}
