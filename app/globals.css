@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-primary: #245feb;
+  --color-primary-hover: #1a4fd4;
+  --color-primary-light: #e8f0ff;
+  --color-bg: #f3f6fb;
+  --color-text-main: #0f1729;
+  --color-text-sub: #6b7280;
+  --color-border: #e5e7eb;
+  --font-sans: "Manrope", sans-serif;
+}
+
+:root {
+  --background: #f3f6fb;
+  --foreground: #0f1729;
+  --card: #ffffff;
+  --ring: rgba(36, 95, 235, 0.35);
+}
+
+body {
+  background:
+    radial-gradient(1200px 500px at 50% -200px, #dce8ff 0%, rgba(220, 232, 255, 0) 60%),
+    var(--background);
+  color: var(--foreground);
+  font-family: "Manrope", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+a,
+button,
+input,
+textarea,
+select {
+  outline: none;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  box-shadow: 0 0 0 3px var(--ring);
+  border-radius: 12px;
+}
+
+.fp-page {
+  min-height: calc(100vh - 64px);
+}
+
+.fp-container {
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+.fp-card {
+  background: var(--card);
+  border: 1px solid #e6ebf3;
+  border-radius: 1.5rem;
+  box-shadow: 0 4px 14px rgba(15, 23, 41, 0.05);
+}
+
+.fp-soft-card {
+  background: #f8fbff;
+  border: 1px solid #e6ebf3;
+  border-radius: 1rem;
+}
