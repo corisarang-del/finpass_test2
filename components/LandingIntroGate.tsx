@@ -6,7 +6,7 @@ export default function LandingIntroGate() {
   const [showIntro, setShowIntro] = useState(true);
 
   useEffect(() => {
-    const timer = setTimeout(() => setShowIntro(false), 1400);
+    const timer = setTimeout(() => setShowIntro(false), 4000);
     return () => clearTimeout(timer);
   }, []);
 
@@ -34,7 +34,7 @@ export default function LandingIntroGate() {
         <div className="w-full max-w-lg rounded-2xl border border-white/20 bg-white/10 p-4">
           <div className="mb-2 flex items-center justify-between text-xs text-white/70">
             <span>LOADING EXPERIENCE</span>
-            <span>AUTOPLAY 01.4s</span>
+            <span>AUTOPLAY 04.0s</span>
           </div>
           <div className="h-1.5 overflow-hidden rounded-full bg-white/20">
             <div className="h-full w-full bg-gradient-to-r from-[#60a5fa] to-[#22d3ee] fp-intro-progress" />

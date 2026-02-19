@@ -86,9 +86,9 @@ select:focus-visible {
 }
 
 .fp-intro-scan {
-  animation: fp-scan 1.4s linear infinite;
+  animation: fp-scan 4s linear infinite;
 }
 
 .fp-intro-progress {
-  animation: fp-progress 1.4s ease-out forwards;
+  animation: fp-progress 4s ease-out forwards;
 }
