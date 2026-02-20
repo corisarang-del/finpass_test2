@@ -82,19 +82,19 @@ export default function GoalsPage() {
         {/* 헤더 */}
         <div className="flex items-start justify-between mb-6">
           <div>
-            <h1 className="text-3xl font-extrabold text-[#0f1729]">{g("title")}</h1>
-            <p className="text-[#6b7280] mt-1">
+            <h1 className="text-xl font-semibold text-[#0f1729]">{g("title")}</h1>
+            <p className="text-text-sub text-sm mt-1">
               {g("subtitle")}
             </p>
           </div>
           <div className="flex gap-2">
             <button
               onClick={() => setShowMilestone(true)}
-              className="flex items-center gap-2 px-4 py-2 rounded-xl border border-[#245feb]/30 bg-[#e8f0ff] text-sm font-semibold text-[#245feb] hover:bg-[#d4e3fd] transition-colors"
+              className="flex items-center gap-2 px-3 py-2 rounded-lg border border-primary/30 bg-primary-light text-xs font-medium text-primary hover:bg-primary/10 transition-colors"
             >
               {g("milestone")}
             </button>
-            <button className="flex items-center gap-2 px-4 py-2 rounded-xl border border-[#e5e7eb] bg-white text-sm font-semibold text-[#0f1729] hover:bg-[#f8fafc] transition-colors shadow-sm">
+            <button className="flex items-center gap-2 px-3 py-2 rounded-lg border border-border bg-white text-xs font-medium text-text-main hover:bg-bg-alt transition-colors shadow-sm">
               <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
                 <path d="M7 1v8M4 6l3 3 3-3M1 10v1a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-1" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
               </svg>
@@ -107,15 +107,15 @@ export default function GoalsPage() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
 
           {/* 성장 차트 카드 (2/3) */}
-          <div className="lg:col-span-2 fp-card p-6">
+          <div className="lg:col-span-2 fp-card p-5">
             <div className="flex items-start justify-between mb-4">
               <div>
-                <p className="text-xs font-bold text-[#6b7280] uppercase tracking-wide mb-1">
+                <p className="text-[10px] font-semibold text-text-sub uppercase tracking-wide mb-1">
                   {g("projectedGrowth")}
                 </p>
                 <div className="flex items-center gap-3">
-                  <p className="text-3xl font-extrabold text-[#0f1729]">{formatCurrency(300_000_000, lang)}</p>
-                  <span className="text-sm font-bold text-[#10b981] bg-[#d1fae5] px-2 py-0.5 rounded-full">
+                  <p className="text-2xl font-semibold text-[#0f1729]">{formatCurrency(300_000_000, lang)}</p>
+                  <span className="text-xs font-semibold text-[#10b981] bg-[#d1fae5] px-2 py-0.5 rounded-full">
                     +426%
                   </span>
                 </div>
@@ -125,10 +125,10 @@ export default function GoalsPage() {
                   <button
                     key={tab}
                     onClick={() => setActiveTab(tab)}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors ${
+                    className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
                       activeTab === tab
-                        ? "bg-[#245feb] text-white"
-                        : "bg-[#f8fafc] text-[#6b7280] hover:bg-[#e8f0ff]"
+                        ? "bg-primary text-white"
+                        : "bg-bg-alt text-text-sub hover:bg-primary-light"
                     }`}
                   >
                     {i === 0 ? g("tab1") : i === 1 ? g("tab5") : g("tab10")}
@@ -143,16 +143,16 @@ export default function GoalsPage() {
                 <YAxis tick={{ fontSize: 11, fill: "#6b7280" }} axisLine={false} tickLine={false} tickFormatter={(v) => `${v}M`} />
                 <Tooltip
                   formatter={(value) => [formatCurrency(Number(value) * 1_000_000, lang), g("projected")]}
-                  contentStyle={{ borderRadius: "14px", border: "none", boxShadow: "0 4px 20px rgba(0,0,0,0.1)", fontSize: "12px", padding: "8px 12px" }}
+                  contentStyle={{ borderRadius: "12px", border: "none", boxShadow: "0 4px 20px rgba(0,0,0,0.1)", fontSize: "11px", padding: "8px 12px" }}
                 />
-                <Bar dataKey="value" radius={[8, 8, 0, 0]} maxBarSize={70}>
+                <Bar dataKey="value" radius={[6, 6, 0, 0]} maxBarSize={60}>
                   {barData.map((entry, index) => (
                     <Cell
                       key={`cell-${index}`}
                       fill={
                         entry.reached
                           ? "url(#greenGrad)"
-                          : `rgba(36, 95, 235, ${0.35 + index * 0.1})`
+                          : `rgba(74, 158, 255, ${0.35 + index * 0.1})`
                       }
                     />
                   ))}
@@ -165,19 +165,19 @@ export default function GoalsPage() {
                       return (
                         <g>
                           <rect
-                            x={Number(x) - 50}
-                            y={Number(y) - 36}
-                            width={100}
-                            height={24}
-                            rx={12}
-                            fill={isGoal ? "#245feb" : "#0f1729"}
+                            x={Number(x) - 40}
+                            y={Number(y) - 30}
+                            width={80}
+                            height={20}
+                            rx={10}
+                            fill={isGoal ? "var(--color-primary)" : "#0f1729"}
                           />
                           <text
                             x={Number(x)}
-                            y={Number(y) - 20}
+                            y={Number(y) - 16}
                             textAnchor="middle"
-                            fontSize={10}
-                            fontWeight="700"
+                            fontSize={9}
+                            fontWeight="600"
                             fill="white"
                           >
                             {String(value)}
@@ -200,35 +200,35 @@ export default function GoalsPage() {
           {/* 우측 카드들 (1/3) */}
           <div className="flex flex-col gap-4">
             {/* Current Pace */}
-            <div className="fp-card p-5 flex-1">
+            <div className="fp-card p-4 flex-1">
               <div className="flex items-center justify-between mb-2">
-                <p className="text-xs font-bold text-[#6b7280] uppercase tracking-wide">{g("currentPace")}</p>
-                <div className="w-8 h-8 rounded-lg bg-[#e8f0ff] flex items-center justify-center">
-                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-                    <path d="M7 1l1.6 3.3L12 5.2l-2.5 2.4.6 3.4L7 9.3l-3.1 1.7.6-3.4L2 5.2l3.4-.9z" fill="#245feb"/>
+                <p className="text-[10px] font-semibold text-text-sub uppercase tracking-wide">{g("currentPace")}</p>
+                <div className="w-7 h-7 rounded-lg bg-primary-light flex items-center justify-center">
+                  <svg width="12" height="12" viewBox="0 0 14 14" fill="none">
+                    <path d="M7 1l1.6 3.3L12 5.2l-2.5 2.4.6 3.4L7 9.3l-3.1 1.7.6-3.4L2 5.2l3.4-.9z" fill="var(--color-primary)"/>
                   </svg>
                 </div>
               </div>
-              <p className="text-2xl font-extrabold text-[#0f1729] mb-2">{g("aggressive")}</p>
-              <p className="text-sm text-[#6b7280]">
+              <p className="text-lg font-semibold text-[#0f1729] mb-1">{g("aggressive")}</p>
+              <p className="text-xs text-text-sub">
                 {g("paceDesc")}{" "}
-                <span className="text-[#10b981] font-bold">+12%</span> {g("moreSaving")}
+                <span className="text-[#10b981] font-semibold">+12%</span> {g("moreSaving")}
               </p>
             </div>
 
             {/* Risk Level */}
-            <div className="fp-card p-5 flex-1">
+            <div className="fp-card p-4 flex-1">
               <div className="flex items-center justify-between mb-2">
-                <p className="text-xs font-bold text-[#6b7280] uppercase tracking-wide">{g("riskLevel")}</p>
-                <div className="w-8 h-8 rounded-lg bg-[#fff7ed] flex items-center justify-center">
-                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                <p className="text-[10px] font-semibold text-text-sub uppercase tracking-wide">{g("riskLevel")}</p>
+                <div className="w-7 h-7 rounded-lg bg-[#fff7ed] flex items-center justify-center">
+                  <svg width="12" height="12" viewBox="0 0 14 14" fill="none">
                     <path d="M7 2L2 11h10L7 2z" stroke="#f97316" strokeWidth="1.5" strokeLinejoin="round"/>
                     <path d="M7 6v2.5M7 10h.01" stroke="#f97316" strokeWidth="1.5" strokeLinecap="round"/>
                   </svg>
                 </div>
               </div>
-              <p className="text-2xl font-extrabold text-[#0f1729] mb-2">{g("medium")}</p>
-              <p className="text-sm text-[#6b7280]">
+              <p className="text-lg font-semibold text-[#0f1729] mb-1">{g("medium")}</p>
+              <p className="text-xs text-text-sub">
                 {g("riskDesc")}
               </p>
             </div>
@@ -236,14 +236,14 @@ export default function GoalsPage() {
             {/* 시뮬레이션 바로가기 */}
             <Link
               href="/simulation"
-              className="bg-[#e8f0ff] rounded-3xl p-4 flex items-center gap-3 hover:bg-[#d4e3fd] hover:-translate-y-0.5 transition-all duration-200"
+              className="bg-primary-light rounded-2xl p-4 flex items-center gap-3 hover:bg-primary/10 hover:-translate-y-0.5 transition-all duration-200"
             >
-              <div className="w-10 h-10 rounded-xl bg-[#245feb] flex items-center justify-center text-white text-lg">
+              <div className="w-9 h-9 rounded-lg bg-primary flex items-center justify-center text-white text-base">
                 ⚡
               </div>
               <div>
-                <p className="font-bold text-[#245feb] text-sm">{g("runWhatIf")}</p>
-                <p className="text-xs text-[#245feb]/70">{g("adjustPlan")}</p>
+                <p className="font-semibold text-primary text-sm">{g("runWhatIf")}</p>
+                <p className="text-xs text-primary/70">{g("adjustPlan")}</p>
               </div>
             </Link>
           </div>
@@ -254,7 +254,7 @@ export default function GoalsPage() {
           {GOALS.map((goal) => (
             <div
               key={goal.id}
-              className="rounded-3xl p-6 flex flex-col sm:flex-row sm:items-center gap-5 shadow-[0_2px_16px_rgba(0,0,0,0.06)]"
+              className="rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center gap-4 shadow-[0_2px_16px_rgba(0,0,0,0.06)]"
               style={{
                 background: goal.progress === 100
                   ? "linear-gradient(135deg, #0f1729 0%, #1e2a4a 100%)"
@@ -264,15 +264,15 @@ export default function GoalsPage() {
             >
               <div className="flex items-center gap-4 flex-1">
                 <div
-                  className="w-14 h-14 rounded-2xl flex items-center justify-center text-2xl flex-shrink-0"
-                  style={{ background: goal.progress === 100 ? "rgba(36,95,235,0.3)" : "#e8f0ff" }}
+                  className="w-12 h-12 rounded-xl flex items-center justify-center text-xl flex-shrink-0"
+                  style={{ background: goal.progress === 100 ? "rgba(74,158,255,0.3)" : "var(--color-primary-light)" }}
                 >
                   {goal.icon}
                 </div>
                 <div className="flex-1">
                   <div className="flex items-center gap-2 mb-1">
                     <span
-                      className={`text-xs font-bold px-2 py-0.5 rounded-full ${
+                      className={`text-[10px] font-semibold px-2 py-0.5 rounded-full ${
                         goal.progress === 100
                           ? "bg-[#10b981] text-white"
                           : "bg-[#d1fae5] text-[#059669]"
@@ -280,27 +280,27 @@ export default function GoalsPage() {
                     >
                       {goal.status}
                     </span>
-                    <span className={`text-xs ${goal.progress === 100 ? "text-white/50" : "text-[#6b7280]"}`}>
+                    <span className={`text-[10px] ${goal.progress === 100 ? "text-white/50" : "text-text-sub"}`}>
                       {g("target")}: {goal.deadline}
                     </span>
                   </div>
-                  <p className={`text-lg font-extrabold mb-1 ${goal.progress === 100 ? "text-white" : "text-[#0f1729]"}`}>
+                  <p className={`text-base font-semibold mb-1 ${goal.progress === 100 ? "text-white" : "text-[#0f1729]"}`}>
                     {g("finalGoalStatus")}: {goal.label}
                   </p>
-                  <p className={`text-sm ${goal.progress === 100 ? "text-white/70" : "text-[#6b7280]"}`}>
+                  <p className={`text-xs ${goal.progress === 100 ? "text-white/70" : "text-text-sub"}`}>
                     {goal.desc}
                   </p>
                   <div className="mt-3">
                     <div className="flex justify-between mb-1">
-                      <span className={`text-xs font-semibold ${goal.progress === 100 ? "text-white/60" : "text-[#6b7280]"}`}>{g("progress")}</span>
-                      <span className={`text-xs font-bold ${goal.progress === 100 ? "text-white" : "text-[#0f1729]"}`}>{goal.progress}%</span>
+                      <span className={`text-[10px] font-medium ${goal.progress === 100 ? "text-white/60" : "text-text-sub"}`}>{g("progress")}</span>
+                      <span className={`text-[10px] font-semibold ${goal.progress === 100 ? "text-white" : "text-[#0f1729]"}`}>{goal.progress}%</span>
                     </div>
-                    <div className={`h-2 rounded-full ${goal.progress === 100 ? "bg-white/20" : "bg-[#e5e7eb]"}`}>
+                    <div className={`h-1.5 rounded-full ${goal.progress === 100 ? "bg-white/20" : "bg-[#e5e7eb]"}`}>
                       <div
                         className="h-full rounded-full transition-all duration-700"
                         style={{
                           width: `${goal.progress}%`,
-                          background: "#245feb",
+                          background: "var(--color-primary)",
                         }}
                       />
                     </div>
@@ -310,10 +310,10 @@ export default function GoalsPage() {
 
               <Link
                 href={`/goals/${goal.id}`}
-                className="flex-shrink-0 flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#245feb] text-white font-bold text-sm hover:bg-[#1a4fd4] transition-colors"
+                className="flex-shrink-0 flex items-center gap-2 px-4 py-2 rounded-lg bg-primary text-white font-medium text-xs hover:bg-primary-hover transition-colors"
               >
                 {g("viewDetail")}
-                <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                <svg width="12" height="12" viewBox="0 0 14 14" fill="none">
                   <path d="M2 7H12M8 3L12 7L8 11" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
                 </svg>
               </Link>

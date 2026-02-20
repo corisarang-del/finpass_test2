@@ -17,14 +17,14 @@ function EfsRingLarge({ score }: { score: number }) {
         cy="64"
         r={r}
         fill="none"
-        stroke="#245feb"
+        stroke="var(--color-primary)"
         strokeWidth="10"
         strokeLinecap="round"
         strokeDasharray={`${filled} ${circ}`}
         strokeDashoffset={circ * 0.25}
         style={{ transition: "stroke-dasharray 1s ease" }}
       />
-      <text x="64" y="68" textAnchor="middle" fontSize="28" fontWeight="800" fill="#0f1729">{score}</text>
+      <text x="64" y="68" textAnchor="middle" fontSize="26" fontWeight="600" fill="#0f1729">{score}</text>
       <text x="64" y="82" textAnchor="middle" fontSize="11" fontWeight="600" fill="#9ca3af" letterSpacing="1">EFS</text>
     </svg>
   );
@@ -60,19 +60,19 @@ export default async function LandingPage() {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 pt-16 pb-12">
         <div className="flex flex-col lg:flex-row items-center gap-12">
           <div className="flex-1 text-center lg:text-left">
-            <span className="inline-block text-xs font-bold text-[#245feb] bg-[#e8f0ff] px-3 py-1.5 rounded-full mb-5 tracking-widest uppercase">
+            <span className="inline-block text-xs font-semibold text-primary bg-primary-light px-3 py-1.5 rounded-full mb-4 tracking-wide uppercase">
               {l("badge")}
             </span>
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-[#0f1729] leading-tight mb-6 whitespace-pre-line">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-semibold text-[#0f1729] leading-tight mb-5 whitespace-pre-line">
               {l("heroTitle")}
             </h1>
-            <p className="text-[#6b7280] text-lg max-w-lg mx-auto lg:mx-0 mb-8 leading-relaxed">
+            <p className="text-text-sub text-base max-w-lg mx-auto lg:mx-0 mb-7 leading-relaxed">
               {l("heroSub")}
             </p>
             <div className="flex flex-col sm:flex-row items-center lg:items-start gap-3">
               <Link
                 href={withLocale("/onboarding/values", locale)}
-                className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-[#245feb] text-white font-bold text-base hover:bg-[#1a4fd4] active:scale-[0.97] transition-all shadow-lg shadow-blue-200/60"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-primary text-white font-medium text-sm hover:bg-primary-hover active:scale-[0.98] transition-all"
               >
                 {l("cta")}
                 <Icon name="arrow-right" className="w-4 h-4" />
@@ -83,27 +83,27 @@ export default async function LandingPage() {
 
           <div className="flex-1 max-w-sm w-full">
             <div className="fp-card p-6">
-              <p className="text-[10px] font-bold text-[#9ca3af] uppercase tracking-widest mb-3">{vb("efsTitle")}</p>
+              <p className="text-[10px] font-semibold text-text-muted uppercase tracking-wide mb-3">{vb("efsTitle")}</p>
               <div className="flex items-center gap-5 mb-5">
                 <EfsRingLarge score={CURRENT_EFS} />
                 <div>
                   <div className="flex items-center gap-2 mb-1.5">
-                    <span className="text-[#245feb]"><Icon name={gradeIcon} className="w-6 h-6" /></span>
-                    <span className="text-lg font-extrabold text-[#0f1729]">{gradeLabel}</span>
+                    <span className="text-primary"><Icon name={gradeIcon} className="w-5 h-5" /></span>
+                    <span className="text-base font-semibold text-[#0f1729]">{gradeLabel}</span>
                   </div>
-                  <span className="text-xs bg-[#e8f0ff] text-[#245feb] px-2.5 py-1 rounded-full font-semibold">
+                  <span className="text-xs bg-primary-light text-primary px-2.5 py-1 rounded-full font-medium">
                     {l("efsBadge")}
                   </span>
                 </div>
               </div>
               <div className="space-y-2">
                 {[
-                  { icon: "home" as IconName, label: d("goalBuyHouse"), pct: 17, color: "#245feb" },
+                  { icon: "home" as IconName, label: d("goalBuyHouse"), pct: 17, color: "var(--color-primary)" },
                   { icon: "plane" as IconName, label: d("goalTravelFund"), pct: 75, color: "#10b981" },
                 ].map((goal) => (
                   <div key={goal.label}>
-                    <div className="flex justify-between text-xs font-semibold mb-1">
-                      <span className="text-[#0f1729] inline-flex items-center gap-1.5">
+                    <div className="flex justify-between text-xs font-medium mb-1">
+                      <span className="text-text-main inline-flex items-center gap-1.5">
                         <span style={{ color: goal.color }}><Icon name={goal.icon} className="w-3.5 h-3.5" /></span>
                         {goal.label}
                       </span>
@@ -124,8 +124,8 @@ export default async function LandingPage() {
         <div className="grid grid-cols-3 gap-4">
           {stats.map((s) => (
             <div key={s.id} className="fp-card p-5 text-center">
-              <p className="text-2xl sm:text-3xl font-extrabold text-[#245feb] mb-1">{s.value}</p>
-              <p className="text-xs text-[#9ca3af] font-semibold">{s.label}</p>
+              <p className="text-xl sm:text-2xl font-semibold text-primary mb-1">{s.value}</p>
+              <p className="text-xs text-text-muted font-medium">{s.label}</p>
             </div>
           ))}
         </div>
@@ -133,39 +133,39 @@ export default async function LandingPage() {
 
       <section className="max-w-7xl mx-auto px-4 sm:px-6 pb-12">
         <div className="text-center mb-8">
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0f1729] mb-3">{l("featuresTitle")}</h2>
-          <p className="text-[#6b7280]">{l("featuresSub")}</p>
+          <h2 className="text-xl sm:text-2xl font-semibold text-[#0f1729] mb-2">{l("featuresTitle")}</h2>
+          <p className="text-text-sub text-sm">{l("featuresSub")}</p>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {features.map((f, i) => (
             <div
               key={i}
-              className="fp-card p-6 hover:shadow-[0_8px_24px_rgba(15,23,41,0.08)] hover:-translate-y-0.5 transition-all duration-200"
+              className="fp-card p-5 hover:shadow-[0_8px_24px_rgba(15,23,41,0.08)] hover:-translate-y-0.5 transition-all duration-200"
             >
-              <div className="w-12 h-12 rounded-2xl bg-[#e8f0ff] text-[#245feb] flex items-center justify-center mb-4">
-                <Icon name={f.icon} className="w-6 h-6" />
+              <div className="w-10 h-10 rounded-xl bg-primary-light text-primary flex items-center justify-center mb-3">
+                <Icon name={f.icon} className="w-5 h-5" />
               </div>
-              <h3 className="font-extrabold text-[#0f1729] text-base mb-2">{f.title}</h3>
-              <p className="text-sm text-[#6b7280] leading-relaxed">{f.desc}</p>
+              <h3 className="font-semibold text-[#0f1729] text-sm mb-1.5">{f.title}</h3>
+              <p className="text-xs text-text-sub leading-relaxed">{f.desc}</p>
             </div>
           ))}
         </div>
       </section>
 
       <section className="max-w-7xl mx-auto px-4 sm:px-6 pb-16">
-        <div className="fp-card p-8 sm:p-10">
+        <div className="fp-card p-6 sm:p-8">
           <div className="flex flex-col sm:flex-row items-center gap-8">
             <div className="flex-shrink-0">
               <EfsRingLarge score={CURRENT_EFS} />
             </div>
             <div className="text-center sm:text-left">
-              <p className="text-[10px] font-bold text-[#9ca3af] uppercase tracking-widest mb-2">{l("efsTitle")}</p>
-              <p className="text-[#0f1729] text-base leading-relaxed mb-4">{l("efsDesc")}</p>
+              <p className="text-[10px] font-semibold text-text-muted uppercase tracking-wide mb-2">{l("efsTitle")}</p>
+              <p className="text-text-main text-sm leading-relaxed mb-4">{l("efsDesc")}</p>
               <div className="flex flex-wrap justify-center sm:justify-start gap-2">
                 {(["seed", "sprout", "tree", "fruit"] as const).map((key) => {
                   const icon = { seed: "seed", sprout: "sprout", tree: "tree", fruit: "fruit" }[key] as IconName;
                   return (
-                    <span key={key} className={`text-xs font-semibold px-3 py-1 rounded-full inline-flex items-center gap-1.5 ${key === grade ? "bg-[#245feb] text-white" : "bg-[#f0f0f0] text-[#6b7280]"}`}>
+                    <span key={key} className={`text-xs font-medium px-3 py-1 rounded-lg inline-flex items-center gap-1.5 ${key === grade ? "bg-primary text-white" : "bg-[#f0f0f0] text-text-sub"}`}>
                       <Icon name={icon} className="w-3.5 h-3.5" />
                       {vb(`grades.${key}`)}
                     </span>
@@ -177,15 +177,15 @@ export default async function LandingPage() {
         </div>
       </section>
 
-      <section className="bg-[#0f1729] py-16">
+      <section className="bg-[#0f1729] py-14">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 text-center">
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-white mb-4 leading-tight">
+          <h2 className="text-2xl sm:text-3xl font-semibold text-white mb-3 leading-tight">
             {l("heroTitle").split("\n")[0]}
           </h2>
-          <p className="text-white/60 mb-8 text-base">{l("heroSub")}</p>
+          <p className="text-white/60 mb-6 text-sm">{l("heroSub")}</p>
           <Link
             href={withLocale("/onboarding/values", locale)}
-            className="inline-flex items-center gap-2 px-10 py-4 rounded-full bg-[#245feb] text-white font-bold text-base hover:bg-[#1a4fd4] active:scale-[0.97] transition-all shadow-lg shadow-blue-400/30"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-primary text-white font-medium text-sm hover:bg-primary-hover active:scale-[0.98] transition-all"
           >
             {l("cta")}
             <Icon name="arrow-right" className="w-4 h-4" />

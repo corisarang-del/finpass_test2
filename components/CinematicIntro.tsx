@@ -4,8 +4,8 @@ import { useState, useEffect, useCallback } from "react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 
-const SLIDE_DURATION = 4000; // 각 슬라이드 4초
-const FADE_DURATION = 800; // 페이드 전환 0.8초
+const SLIDE_DURATION = 2450; // 각 슬라이드 2.45초 (15% 더 빠르게)
+const FADE_DURATION = 490; // 페이드 전환 0.49초 (15% 더 빠르게)
 
 const slides = [
   {
@@ -43,7 +43,7 @@ export default function CinematicIntro({ onComplete }: CinematicIntroProps) {
 
   // 다음 슬라이드로 이동
   const goToNext = useCallback(() => {
-    if (isTransitioning) return;
+    if (isTransitioning || isExiting) return;
 
     setIsTransitioning(true);
 
@@ -51,16 +51,16 @@ export default function CinematicIntro({ onComplete }: CinematicIntroProps) {
       setCurrentIndex((prev) => {
         const next = prev + 1;
         if (next >= slides.length) {
-          // 마지막 슬라이드 후 종료
-          setIsExiting(true);
-          setTimeout(onComplete, 600);
+          // 마지막 슬라이드 후 전체 fade-out 시작
+          setIsTransitioning(false); // 텍스트 유지
+          setIsExiting(true); // onAnimationEnd에서 onComplete 호출
           return prev;
         }
+        setIsTransitioning(false);
         return next;
       });
-      setIsTransitioning(false);
     }, FADE_DURATION);
-  }, [isTransitioning, onComplete]);
+  }, [isTransitioning, isExiting]);
 
   // 자동 슬라이드
   useEffect(() => {
@@ -73,9 +73,8 @@ export default function CinematicIntro({ onComplete }: CinematicIntroProps) {
   // 클릭/키보드로 스킵
   const handleSkip = useCallback(() => {
     if (isExiting) return;
-    setIsExiting(true);
-    setTimeout(onComplete, 600);
-  }, [isExiting, onComplete]);
+    setIsExiting(true); // onAnimationEnd에서 onComplete 호출
+  }, [isExiting]);
 
   // 키보드 이벤트
   useEffect(() => {
@@ -90,17 +89,24 @@ export default function CinematicIntro({ onComplete }: CinematicIntroProps) {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [handleSkip]);
 
+  const handleAnimationEnd = () => {
+    if (isExiting) {
+      onComplete();
+    }
+  };
+
   return (
     <div
-      className={`fixed inset-0 z-[100] bg-black cursor-pointer ${isExiting ? "animate-fade-out" : ""}`}
+      className={`fixed inset-0 z-[200] bg-black cursor-pointer ${isExiting ? "animate-fade-out" : ""}`}
       onClick={handleSkip}
+      onAnimationEnd={handleAnimationEnd}
       role="button"
       tabIndex={0}
       aria-label="클릭하여 건너뛰기"
     >
       {/* 현재 슬라이드 */}
       <div
-        className={`absolute inset-0 transition-opacity duration-[800ms] ${
+        className={`absolute inset-0 transition-opacity duration-[680ms] ${
           isTransitioning ? "opacity-0" : "opacity-100"
         }`}
       >
@@ -129,7 +135,7 @@ export default function CinematicIntro({ onComplete }: CinematicIntroProps) {
 
       {/* 텍스트 오버레이 */}
       <div
-        className={`absolute inset-0 flex flex-col items-center justify-center text-center px-6 transition-all duration-[800ms] ${
+        className={`absolute inset-0 flex flex-col items-center justify-center text-center px-6 transition-all duration-[680ms] ${
           isTransitioning ? "opacity-0 translate-y-4" : "opacity-100 translate-y-0"
         }`}
       >

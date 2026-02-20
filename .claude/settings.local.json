@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(pnpm install:*)",
+      "Bash(ls:*)",
+      "Bash(pnpm add:*)",
+      "Bash(node:*)",
+      "Bash(pkill:*)",
+      "Bash(pnpm dev)",
+      "Bash(taskkill:*)",
+      "mcp__gemini-rlabs__gemini-analyze-image",
+      "Bash(pnpm build)",
+      "Bash(git commit:*)",
+      "Bash(git push:*)",
+      "Bash(git add:*)"
+    ]
+  },
+  "enabledMcpjsonServers": [
+    "gemini",
+    "context7",
+    "playwright"
+  ]
+}

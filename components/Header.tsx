@@ -31,23 +31,23 @@ export default function Header() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
         {/* 로고 */}
         <Link href={withLocale("/", locale)} className="flex items-center gap-2">
-          <div className="w-8 h-8 bg-[#245feb] rounded-lg flex items-center justify-center">
+          <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
             <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
               <path d="M3 14L7 10L10 13L15 7" stroke="white" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/>
               <circle cx="3" cy="14" r="1.5" fill="white" />
             </svg>
           </div>
-          <span className="font-bold text-[17px] text-[#0f1729]">FinPass</span>
+          <span className="font-semibold text-[15px] text-[#0f1729]">FinPass</span>
         </Link>
 
         {/* 네비게이션 */}
-        <nav className="hidden md:flex items-center gap-7">
+        <nav className="hidden md:flex items-center gap-6">
           {isOnboarding ? (
             <>
-              <Link href={withLocale("/dashboard", locale)} className="text-sm font-semibold text-[#6b7280] hover:text-[#0f1729]">{navT("dashboard")}</Link>
-              <span className="text-sm font-semibold text-[#245feb]">{navT("visionBoard")}</span>
-              <Link href={withLocale("/goals", locale)} className="text-sm font-semibold text-[#6b7280] hover:text-[#0f1729]">{navT("goals")}</Link>
-              <Link href={withLocale("/profile", locale)} className="text-sm font-semibold text-[#6b7280] hover:text-[#0f1729]">{navT("profile")}</Link>
+              <Link href={withLocale("/dashboard", locale)} className="text-sm font-medium text-text-sub hover:text-[#0f1729]">{navT("dashboard")}</Link>
+              <span className="text-sm font-medium text-primary">{navT("visionBoard")}</span>
+              <Link href={withLocale("/goals", locale)} className="text-sm font-medium text-text-sub hover:text-[#0f1729]">{navT("goals")}</Link>
+              <Link href={withLocale("/profile", locale)} className="text-sm font-medium text-text-sub hover:text-[#0f1729]">{navT("profile")}</Link>
             </>
           ) : (
             navLinks.map((link) => {
@@ -56,8 +56,8 @@ export default function Header() {
                 <Link
                   key={link.href}
                   href={withLocale(link.href, locale)}
-                  className={`text-sm font-semibold transition-colors ${
-                    isActive ? "text-[#245feb]" : "text-[#6b7280] hover:text-[#0f1729]"
+                  className={`text-sm font-medium transition-colors ${
+                    isActive ? "text-primary" : "text-text-sub hover:text-[#0f1729]"
                   }`}
                 >
                   {link.label}
@@ -73,10 +73,10 @@ export default function Header() {
           {!isOnboarding && (
             <Link
               href={withLocale("/simulation", locale)}
-              className="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#f0f4ff] text-[#245feb] text-xs font-bold hover:bg-[#e8f0ff] transition-colors"
+              className="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-primary-light text-primary text-xs font-medium hover:bg-primary/10 transition-colors"
             >
               <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
-                <path d="M1 9L4.5 5.5L7 8L11 3" stroke="#245feb" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                <path d="M1 9L4.5 5.5L7 8L11 3" stroke="var(--color-primary)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
               </svg>
               {navT("pacemakerMode")}
             </Link>
@@ -86,7 +86,7 @@ export default function Header() {
           <button
             onClick={() => setLang(lang === "KO" ? "EN" : "KO")}
             aria-label={lang === "KO" ? "Switch to English" : "한국어로 변경"}
-            className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-[#e5e7eb] text-xs font-bold text-[#6b7280] hover:border-[#245feb] hover:text-[#245feb] transition-colors"
+            className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-border text-xs font-medium text-text-sub hover:border-primary hover:text-primary transition-colors"
             suppressHydrationWarning
           >
             {mounted ? (lang === "KO" ? "EN" : "KO") : "KO"}
@@ -120,7 +120,7 @@ export default function Header() {
       </div>
 
       {/* 모바일 하단 탭 */}
-      <div className="md:hidden border-t border-[#e5e7eb] flex">
+      <div className="md:hidden border-t border-border flex">
         {(isOnboarding
           ? [
               { href: "/dashboard", label: navT("dashboard") },
@@ -135,8 +135,8 @@ export default function Header() {
             <Link
               key={link.href}
               href={withLocale(link.href, locale)}
-              className={`flex-1 text-center py-2 text-[10px] font-semibold transition-colors ${
-                isActive ? "text-[#245feb] border-b-2 border-[#245feb]" : "text-[#6b7280]"
+              className={`flex-1 text-center py-2 text-[10px] font-medium transition-colors ${
+                isActive ? "text-primary border-b-2 border-primary" : "text-text-sub"
               }`}
             >
               {link.label}

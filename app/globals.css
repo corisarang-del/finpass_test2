@@ -1,21 +1,28 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-primary: #245feb;
-  --color-primary-hover: #1a4fd4;
-  --color-primary-light: #e8f0ff;
-  --color-bg: #f3f6fb;
-  --color-text-main: #0f1729;
-  --color-text-sub: #6b7280;
-  --color-border: #e5e7eb;
-  --font-sans: "Manrope", sans-serif;
+  /* 프리미엄 블루 팔레트 */
+  --color-primary: #4a9eff;
+  --color-primary-hover: #3d8ae0;
+  --color-primary-dark: #2d7ad1;
+  --color-primary-light: rgba(74, 158, 255, 0.08);
+  --color-bg: #f8fafc;
+  --color-bg-alt: #f1f5f9;
+  --color-text-main: #1e293b;
+  --color-text-sub: #64748b;
+  --color-text-muted: #94a3b8;
+  --color-border: #e2e8f0;
+  --color-accent: #4a9eff;
+
+  /* 세련된 폰트 */
+  --font-sans: "Pretendard", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
 :root {
-  --background: #f3f6fb;
-  --foreground: #0f1729;
+  --background: #f8fafc;
+  --foreground: #1e293b;
   --card: #ffffff;
-  --ring: rgba(36, 95, 235, 0.35);
+  --ring: rgba(74, 158, 255, 0.25);
 }
 
 body {
@@ -86,11 +93,11 @@ select:focus-visible {
 }
 
 .fp-intro-scan {
-  animation: fp-scan 4s linear infinite;
+  animation: fp-scan 3.4s linear infinite;
 }
 
 .fp-intro-progress {
-  animation: fp-progress 4s ease-out forwards;
+  animation: fp-progress 3.4s ease-out forwards;
 }
 
 /* 시네마틱 인트로 애니메이션 */
@@ -113,11 +120,11 @@ select:focus-visible {
 }
 
 .animate-zoom-slow {
-  animation: zoom-slow 4s ease-out forwards;
+  animation: zoom-slow 3.4s ease-out forwards;
 }
 
 .animate-fade-out {
-  animation: fade-out 0.6s ease-out forwards;
+  animation: fade-out 1s ease-out forwards;
 }
 
 /* 모션 감소 지원 */
