@@ -92,3 +92,38 @@ select:focus-visible {
 .fp-intro-progress {
   animation: fp-progress 4s ease-out forwards;
 }
+
+/* 시네마틱 인트로 애니메이션 */
+@keyframes zoom-slow {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.05);
+  }
+}
+
+@keyframes fade-out {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.animate-zoom-slow {
+  animation: zoom-slow 4s ease-out forwards;
+}
+
+.animate-fade-out {
+  animation: fade-out 0.6s ease-out forwards;
+}
+
+/* 모션 감소 지원 */
+@media (prefers-reduced-motion: reduce) {
+  .animate-zoom-slow,
+  .animate-fade-out {
+    animation: none;
+  }
+}

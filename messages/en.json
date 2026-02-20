@@ -2,6 +2,15 @@
   "common": {
     "appName": "FinPass"
   },
+  "cinematic": {
+    "dataIntelligence": "DATA INTELLIGENCE",
+    "strategicRoadmap": "STRATEGIC ROADMAP",
+    "futureReality": "FUTURE REALITY",
+    "title1": "Your Life\nThrough Data",
+    "title2": "Paths You\nNever Saw",
+    "title3": "Dreams Into\nStrategic Reality",
+    "skip": "Skip"
+  },
   "landing": {
     "badge": "AI-Powered Financial Pacemaker",
     "heroTitle": "Your financial growth\npacemaker is here",

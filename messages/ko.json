@@ -2,6 +2,15 @@
   "common": {
     "appName": "FinPass"
   },
+  "cinematic": {
+    "dataIntelligence": "DATA INTELLIGENCE",
+    "strategicRoadmap": "STRATEGIC ROADMAP",
+    "futureReality": "FUTURE REALITY",
+    "title1": "당신의 삶을\n데이터로 읽다",
+    "title2": "보이지 않던 길이\n열리다",
+    "title3": "꿈꾸던 미래를\n현실의 전략으로",
+    "skip": "건너뛰기"
+  },
   "landing": {
     "badge": "AI 기반 재무 페이스메이커",
     "heroTitle": "당신의 자산 성장을\n함께 뛰는 페이스메이커",
